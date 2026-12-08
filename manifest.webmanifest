@@ -1,0 +1,10 @@
+{
+  "name": "FinansKoç",
+  "short_name": "FinansKoç",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#f3f5f9",
+  "theme_color": "#101827",
+  "lang": "tr",
+  "icons": []
+}

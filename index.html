@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101827"><meta name="description" content="Kişisel gelir, gider ve borç takip uygulaması">
+<link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="style.css">
+<title>FinansKoç</title>
+</head>
+<body>
+<header><div><div class="eyebrow">KİŞİSEL FİNANS ASİSTANIN</div><h1>FinansKoç</h1></div><button id="backupBtn" class="ghost">Yedekle</button></header>
+<main>
+<section class="hero"><div><span class="muted">Bu ay kalan bakiye</span><div id="balance" class="big">₺0,00</div><span id="monthLabel" class="muted"></span></div><div class="hero-icon">₺</div></section>
+<section class="stats">
+ <article><span>Toplam gelir</span><b id="income">₺0,00</b></article>
+ <article><span>Toplam gider</span><b id="expense">₺0,00</b></article>
+ <article><span>Açık borç</span><b id="debt">₺0,00</b></article>
+</section>
+<nav class="tabs"><button class="tab active" data-tab="overview">Özet</button><button class="tab" data-tab="transactions">Hareketler</button><button class="tab" data-tab="debts">Borçlar</button></nav>
+<section id="overview" class="panel">
+ <div class="section-head"><h2>Hızlı işlem</h2></div>
+ <div class="quick"><button data-open="income">＋ Gelir ekle</button><button data-open="expense">− Gider ekle</button><button data-open="debt">▤ Borç ekle</button></div>
+ <div class="section-head"><h2>Son hareketler</h2><button class="link" data-goto="transactions">Tümünü gör</button></div>
+ <div id="recent" class="items empty">Henüz kayıt yok. İlk hareketini ekleyebilirsin.</div>
+ <div class="section-head"><h2>Vadesi yaklaşanlar</h2></div><div id="dueSoon" class="items empty">Yaklaşan ödeme bulunmuyor.</div>
+</section>
+<section id="transactions" class="panel hidden">
+ <div class="section-head"><h2>Gelir ve giderler</h2><button class="primary small" data-open="income">＋ Ekle</button></div>
+ <div id="transactionList" class="items empty">Henüz hareket yok.</div>
+</section>
+<section id="debts" class="panel hidden">
+ <div class="section-head"><h2>Borç ve alacaklar</h2><button class="primary small" data-open="debt">＋ Ekle</button></div>
+ <div id="debtList" class="items empty">Henüz borç kaydı yok.</div>
+</section>
+</main>
+<footer><span>FinansKoç · Verilerin bu cihazda saklanır.</span><button id="restoreBtn" class="link">Yedek yükle</button><input id="restoreFile" type="file" accept="application/json" hidden></footer>
+<dialog id="entryDialog"><form id="entryForm"><div class="dialog-head"><h2 id="dialogTitle">Yeni kayıt</h2><button type="button" id="closeDialog" class="x">×</button></div>
+<div id="commonFields">
+<label>Açıklama<input id="description" required maxlength="80" placeholder="Örn. Maaş, market, kira"></label>
+<label>Tutar (₺)<input id="amount" type="number" required min="0.01" step="0.01" inputmode="decimal" placeholder="0,00"></label>
+<label>Tarih<input id="date" type="date" required></label>
+<label id="categoryWrap">Kategori<select id="category"><option>Genel</option><option>Maaş</option><option>Gıda</option><option>Konut</option><option>Ulaşım</option><option>Fatura</option><option>Sağlık</option><option>Eğitim</option><option>Diğer</option></select></label>
+<label id="directionWrap" class="hidden">Tür<select id="direction"><option value="owed">Borç</option><option value="receivable">Alacak</option></select></label>
+<label id="dueWrap" class="hidden">Vade tarihi<input id="dueDate" type="date"></label>
+<label id="personWrap" class="hidden">Kişi / Kurum<input id="person" maxlength="80" placeholder="İsteğe bağlı"></label>
+</div><button class="primary submit" type="submit">Kaydet</button></form></dialog>
+<script src="app.js"></script>
+</body></html>
